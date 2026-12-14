@@ -226,7 +226,11 @@ namespace Technicolor.Managers
                 _lightColorizerManager.GlobalColorize(false, _gradientLeftColor, _gradientRightColor, _gradientLeftColor, _gradientRightColor);
                 foreach (LightColorizer lightColorizer in _lightColorizerManager.Colorizers.Values)
                 {
+#if LATEST
+                    foreach (ILightWithId light in lightColorizer.LightMapData.lightInstances)
+#else
                     foreach (ILightWithId light in lightColorizer.Lights)
+#endif
                     {
                         float seed = Math.Abs(light.GetHashCode()) % 1000;
                         seed *= 0.001f;

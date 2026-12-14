@@ -32,7 +32,11 @@ namespace Technicolor.HarmonyPatches
             bool warm = BeatmapEventDataLightsExtensions.GetLightColorTypeFromEventDataValue(beatmapEventData.value) == EnvironmentColorType.Color1;
             if (_config.TechnicolorLightsGrouping == TechnicolorLightsGrouping.ISOLATED)
             {
+#if LATEST
+                foreach (ILightWithId light in lightColorizer.LightMapData.lightInstances)
+#else
                 foreach (ILightWithId light in lightColorizer.Lights)
+#endif
                 {
                     Color color = TechnicolorController.GetTechnicolor(warm, beatmapEventData.time + light.GetHashCode(), _config.TechnicolorLightsStyle);
                     lightColorizer.Colorize(false, color, color, color, color);
